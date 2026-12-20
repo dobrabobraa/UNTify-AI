@@ -1,0 +1,17 @@
+graph G {
+ graph[rankdir=LR,bgcolor="#fffdf8",fontname="DejaVu Sans Bold",pad=.35,ranksep=1.3,nodesep=.19,fontsize=20,labelloc=t,label="UNTify AI    /    Use cases"]
+ node[shape=box,style="filled,rounded",fillcolor="#ffe36a",fontname="DejaVu Sans",color="#302318",penwidth=1.4]
+ edge[color="#605068",penwidth=1.3]
+ Student Teacher Admin
+ {rank=same; Student;Teacher;Admin}
+ subgraph cluster_system {
+ label="Exam preparation platform";fontsize=14;style=rounded;margin=18
+ node[shape=ellipse,fillcolor="#e9deff"]
+ A[label="Take a timed test"]; B[label="Review mistakes"]; C[label="Get a study plan"]; D[label="Track progress"]; E[label="Search topics and questions"]
+ F[label="Browse the question bank",fillcolor="#d9f7e7"];H[label="Manage questions (CRUD)",fillcolor="#ffdfca"];I[label="Assign student and teacher roles",fillcolor="#ffdfca"]
+ {rank=same;A;B;C;D;E;F;H;I}
+ }
+ Student--{A B C D E}
+ Teacher--{E F}
+ Admin--{F H I}
+}

@@ -1,0 +1,19 @@
+digraph G {
+ graph[rankdir=LR, bgcolor="#fffdf8",fontname="DejaVu Sans Bold",pad=.35,nodesep=.48,ranksep=.85,label="UNTify AI    /    Entity relationships",labelloc=t,fontsize=22,fontcolor="#271e18"]
+ node[shape=Mrecord,style=filled,fillcolor="#FFEEAB",fontname="DejaVu Sans",margin=".16,.12",color="#35291e",penwidth=1.5]
+ edge[arrowhead=crow,arrowtail=tee,dir=both,color="#604b73",penwidth=1.5]
+ subjects[label="{Subjects|PK  id\ltitle\l}"]
+ topics[label="{Topics|PK  id\lFK  subject\ltitle\l}"]
+ questions[label="{Questions|PK  id\lFK  topic\lprompt, opts\lcorrect, explanation\lactive\l}"]
+ students[label="{Students|PK  id (Auth UID)\lname, grade, avatar\lexam, goal, role\l}",fillcolor="#d9f7e7"]
+ attempts[label="{Attempts|PK  id\lFK  student\lstamp, score, total\l}",fillcolor="#d9f7e7"]
+ responses[label="{Responses|PK, FK  attempt\lPK, FK  question\lposition, snapshot\l}",fillcolor="#e9deff"]
+ favorites[label="{Favorites|PK, FK  student\lPK, FK  question\l}",fillcolor="#e9deff"]
+ subjects->topics->questions
+ students->attempts->responses
+ students->favorites
+ questions->favorites
+ questions->responses
+ {rank=same;students;topics}
+ {rank=same;attempts;questions}
+}
