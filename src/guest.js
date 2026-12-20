@@ -1,7 +1,7 @@
 import {bank} from './bank.js'
 // Guest practice stays in this tab and never calls the database.
 export function practice(d,op,item,extra,language){
- if(op==='status')return {bank,me:{name:language?'Қонақ':'Гость',grade:'other',avatar:0,role:'student',favorites:[],goal:85},history:[],users:[],ranking:[]}
+ if(op==='status')return {bank,me:{name:['Гость','Қонақ','Guest'][language]||'Гость',grade:'other',avatar:0,role:'student',favorites:[],goal:85},history:[],users:[],ranking:[]}
  const next={...d,me:{...d.me}}
  if(op==='favorite'){
   const f=d.me.favorites
