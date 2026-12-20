@@ -7,7 +7,7 @@ export default async function handler(req,res){
  if(!req.headers['content-type']?.startsWith('application/json'))return fail(415,'TYPE')
  const {lang,history,task,adult}=req.body||{}
  if(adult!==true)return fail(403,'AGE')
- if(typeof task!=='string'||!task.trim()||task.length>2400||![0,1].includes(lang)||!Array.isArray(history)||history.length>6||history.length%2||history.some((s,i)=>typeof s!=='string'||s.length>(i%2?1100:500)))return fail(400,'INPUT')
+ if(typeof task!=='string'||!task.trim()||task.length>2400||![0,1,2].includes(lang)||!Array.isArray(history)||history.length>6||history.length%2||history.some((s,i)=>typeof s!=='string'||s.length>(i%2?1100:500)))return fail(400,'INPUT')
  const authorization=req.headers.authorization
  if(!authorization?.startsWith('Bearer '))return fail(401,'AUTH')
  const {GROQ_API_KEY:key,VITE_SUPABASE_URL:url,VITE_SUPABASE_PUBLISHABLE_KEY:apikey}=process.env
@@ -22,7 +22,7 @@ export default async function handler(req,res){
   const b=buckets.get(user.id)||{reset:now+60000,n:0}
   buckets.set(user.id,b)
   if(++b.n>6)return fail(429,'LIMIT')
-  const messages=[{role:'system',content:system+(lang?' Жауапты тек қазақ тілінде жаз.':' Отвечай по-русски.')},
+  const messages=[{role:'system',content:system+[' Отвечай по-русски.',' Жауапты тек қазақ тілінде жаз.',' Answer only in English.'][lang]},
    ...history.map((content,i)=>({role:i%2?'assistant':'user',content})),{role:'user',content:task}]
   const response=await fetch('https://api.groq.com/openai/v1/chat/completions',{
    method:'POST',headers:{Authorization:'Bearer '+key.trim(),'Content-Type':'application/json'},
