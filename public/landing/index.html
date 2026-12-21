@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNTify AI · Your path to the UNT</title>
+<meta name="description" content="Free UNT practice for students in Kazakhstan: timed tests, mistake review, a 7-day study plan and an AI tutor.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/scene1.webp">
+<style>
+:root{--ink:#271E18;--soft:#5A4D44;--cream:#FFFBF1;--lav:#F1EAFF;--purple:#7440CC;--yellow:#FFD844;--orange:#E8741E;--line:#E6DCCB;--bg:#FDF6EA;--seg:160vh}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,.eyebrow,.btn,.brand,.rail span{font-family:'Fredoka',system-ui,sans-serif}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) clamp(18px,4vw,48px) 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:52% 30%;background:var(--yellow)}
+.top .btn{padding:10px 20px;font-size:16px}
+
+/* stage */
+.track{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;display:grid;place-items:center end;padding:64px clamp(56px,7vw,120px) 0 0;opacity:0;will-change:transform,opacity}
+.scene .media{display:grid;width:min(112vh,60vw)}
+.scene .media>*{grid-area:1/1}
+.scene video{opacity:0;transition:opacity .25s}
+.scene video.ready{opacity:1}
+.scene img,.scene video{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 86%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 86%,transparent 100%);user-select:none;-webkit-user-drag:none}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--yellow);opacity:.55;animation:float 9s ease-in-out infinite}
+.dust i:nth-child(2n){background:#CDB6F5;width:6px;height:6px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+
+/* copy */
+.copy{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(28px,9vh,96px);width:min(500px,calc(100vw - 36px));z-index:5;opacity:0;transform:translateY(16px);pointer-events:none;
+  background:rgba(255,251,241,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid var(--ink);border-radius:28px;padding:26px 28px;box-shadow:0 6px 0 var(--ink)}
+.copy.on{pointer-events:auto}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin:0 0 10px}
+h1,h2{margin:0 0 12px;font-weight:600;line-height:1.05}
+h1{font-size:clamp(36px,5vw,64px)}
+h2{font-size:clamp(28px,3.6vw,46px)}
+.copy p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--lav);color:var(--purple)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;border:2px solid var(--ink);font-weight:600;font-size:18px;text-decoration:none;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.primary{background:var(--orange);color:#fff}
+.btn.sun{background:var(--yellow)}
+
+/* rail */
+.rail{position:fixed;right:clamp(14px,3vw,40px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none}
+.rail span{font-size:14px;font-weight:600;opacity:0;transform:translateX(6px);transition:.25s}
+.rail b{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;transition:.25s}
+.rail a.on b{background:var(--purple);border-color:var(--purple);transform:scale(1.3)}
+.rail a.on span,.rail a:hover span{opacity:1;transform:none}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:4;transition:opacity .3s}
+.hint i{width:22px;height:34px;border:2px solid var(--soft);border-radius:12px;position:relative}
+.hint i:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--soft);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+
+footer{position:relative;z-index:2;background:var(--ink);color:var(--cream);padding:48px clamp(18px,5vw,72px) calc(48px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer p{margin:0;opacity:.8}
+footer a{color:var(--yellow)}
+
+@media (max-width:860px),(pointer:coarse){
+  .scene{place-items:start center;padding:calc(84px + env(safe-area-inset-top)) 0 0}
+  .scene .media{width:min(104vw,560px)}
+  .copy{left:12px;right:12px;width:auto;bottom:calc(16px + env(safe-area-inset-bottom));padding:20px 20px;border-radius:22px}
+  .rail span,.dust,.hint{display:none}
+  .rail{right:10px;top:auto;bottom:auto;top:calc(90px + env(safe-area-inset-top));transform:none;gap:10px}
+  .top .btn{padding:8px 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .track{height:auto!important}
+  .stage{position:relative;height:auto;background:none}
+  .scene{position:relative;opacity:1!important;transform:none!important;padding:96px 0 0}
+  .copy{position:relative;opacity:1!important;transform:none!important;left:auto;bottom:auto;margin:16px auto 48px;display:block}
+  .dust,.hint,.rail{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" aria-label="UNTify AI home"><img src="assets/fox.webp" alt="">UNTify AI</a>
+  <a class="btn sun" href="https://untify-ai.vercel.app">Open the app</a>
+</header>
+
+<ul class="rail" id="rail"></ul>
+
+<main class="track" id="track">
+  <div class="stage" id="stage">
+    <div class="dust" aria-hidden="true"><i style="left:12%;top:20%"></i><i style="left:84%;top:16%;animation-delay:-2s"></i><i style="left:70%;top:78%;animation-delay:-4s"></i><i style="left:22%;top:70%;animation-delay:-6s"></i><i style="left:48%;top:10%;animation-delay:-3s"></i><i style="left:92%;top:52%;animation-delay:-5s"></i></div>
+    <div class="hint" id="hint"><i></i>Scroll</div>
+  </div>
+</main>
+
+<footer>
+  <p><strong>UNTify AI</strong> · Basics of Information Systems final project · KBTU, 2026</p>
+  <p><a href="https://untify-ai.vercel.app">untify-ai.vercel.app</a> · <a href="https://github.com/dobrabobraa/UNTify-AI">GitHub</a></p>
+</footer>
+
+<script>
+const APP='https://untify-ai.vercel.app';
+const SCENES=[
+ {id:'start',label:'Start',img:'assets/scene1.webp',vid:'assets/vid/dive1.mp4',alt:'Clay diorama: the UNTify fox studies at a desk with a laptop, books and tea, a sunny steppe outside the window',
+  eyebrow:'UNTify AI',title:'Your path to the UNT starts here.',h1:true,
+  body:'Practise for the Unified National Testing on your own: timed tests, mistake review, a study plan and an AI tutor. Free to start, no sign-up needed.',
+  ctas:[['Try it free',APP,'primary']]},
+ {id:'bank',label:'Question bank',img:'assets/scene2.webp',vid:'assets/vid/dive2.mp4',alt:'Clay diorama of a small town with five buildings, one for each school subject',
+  eyebrow:'The question bank',title:'180 questions. Five subjects. Every one explained.',
+  body:'Mathematics, Computer Science, History of Kazakhstan, Physics and Geography, organised by topic. Each question comes with a worked explanation.',
+  tags:['Mathematics','Computer Science','History of Kazakhstan','Physics','Geography']},
+ {id:'tests',label:'Timed tests',img:'assets/scene3.webp',vid:'assets/vid/dive3.mp4',alt:'Clay diorama of an exam hall with a big wall clock; the fox works on a test',
+  eyebrow:'Timed tests',title:'Practise under real exam pressure.',
+  body:'Every test runs on a timer and is scored on the server, so each result in your history is real.',
+  tags:['Timer','Server-side scoring','Score history']},
+ {id:'plan',label:'Study plan',img:'assets/scene4.webp',vid:'assets/vid/dive4.mp4',alt:'Clay diorama of a study room; the fox pins cards to a seven-day plan board',
+  eyebrow:'Mistake review',title:'Every mistake becomes a plan.',
+  body:'See the right answer and why. Then get a seven-day study plan built from the topics where you lose the most points.',
+  tags:['Explanations','7-day plan','Progress']},
+ {id:'tutor',label:'AI tutor',img:'assets/scene5.webp',vid:'assets/vid/dive5.mp4',alt:'Clay diorama: the fox next to a laptop with a glowing chat bubble and a small chalkboard',
+  eyebrow:'AI tutor',title:'Stuck at midnight? Ask the fox.',
+  body:'The AI tutor explains solutions step by step, in your language, and you can always check it against the explanation in the bank.',
+  tags:['Step by step','Kazakh · Russian','Any hour']},
+ {id:'goal',label:'Your goal',img:'assets/scene6.webp',alt:'Clay diorama: a path of stepping stones up to a university gate; the fox in a graduation cap waves at the top',
+  eyebrow:'Your goal',title:'From practice to your university.',
+  body:'Start with one test today. UNTify AI keeps your results, your mistakes and your plan, so every session moves you forward.',
+  ctas:[['Start practising',APP,'primary'],['View on GitHub','https://github.com/dobrabobraa/UNTify-AI','']]}
+];
+
+const stage=document.getElementById('stage'),track=document.getElementById('track'),rail=document.getElementById('rail'),hint=document.getElementById('hint');
+const N=SCENES.length, els=[];
+SCENES.forEach((s,i)=>{
+  const sc=document.createElement('div');sc.className='scene';
+  const md=document.createElement('div');md.className='media';sc.appendChild(md);
+  const im=new Image();im.src=s.img;im.alt=s.alt;im.decoding='async';if(i>1)im.loading='lazy';md.appendChild(im);
+  let v=null;
+  if(s.vid){v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';md.appendChild(v);
+    v.addEventListener('seeked',()=>{v.classList.add('ready');if(v._want!=null&&Math.abs(v.currentTime-v._want)>0.02)v.currentTime=v._want});}
+  const c=document.createElement('section');c.className='copy';c.id=s.id;c.setAttribute('aria-label',s.label);
+  const H=s.h1?'h1':'h2';
+  c.innerHTML=`<p class="eyebrow">${s.eyebrow}</p><${H}>${s.title}</${H}><p>${s.body}</p>`+
+    (s.tags?`<div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:'')+
+    (s.ctas?`<div class="ctas">${s.ctas.map(([t,h,k])=>`<a class="btn ${k}" href="${h}">${t}</a>`).join('')}</div>`:'');
+  stage.appendChild(sc);stage.appendChild(c);
+  const li=document.createElement('li');li.innerHTML=`<a href="#${s.id}"><span>${s.label}</span><b></b></a>`;rail.appendChild(li);
+  li.firstChild.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:i*segPx()+(i?segPx()*0.35:0),behavior:'smooth'})});
+  els.push({sc,im,v,src:s.vid,c,a:li.firstChild});
+});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const segPx=()=>innerHeight*1.6;
+function size(){ if(!reduce) track.style.height=(segPx()*(N-1)+innerHeight*1.9)+'px' }
+let lastW=innerWidth; size();
+addEventListener('resize',()=>{ if(matchMedia('(pointer:coarse)').matches&&innerWidth===lastW) return; lastW=innerWidth; size() });
+
+// clips load as blobs (always seekable, whatever the host does with byte ranges)
+function load(e){ if(!e.v||e.loading) return; e.loading=1;
+  fetch(e.src).then(r=>r.blob()).then(b=>{e.v.addEventListener('loadedmetadata',()=>{e.dur=e.v.duration;e.v.currentTime=0.001},{once:true});e.v.src=URL.createObjectURL(b)}).catch(()=>{});
+  addEventListener('touchstart',()=>{e.v.play().then(()=>e.v.pause()).catch(()=>{})},{once:true,passive:true});
+}
+function seek(e,t){ if(!e.dur) return; t=Math.min(t,e.dur-0.04); e.v._want=t; if(!e.v.seeking&&Math.abs(e.v.currentTime-t)>0.02) e.v.currentTime=t }
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), ease=t=>t*t*(3-2*t);
+let cur=scrollY/segPx(), last=performance.now();
+function frame(now){
+  const target=scrollY/segPx(), dt=Math.min(100,(now||last)-last); last=now||last;
+  cur+=(target-cur)*(1-Math.exp(-dt/110)); if(Math.abs(target-cur)<1e-4) cur=target;
+  render(cur);
+  requestAnimationFrame(frame);
+}
+function render(c){
+  const u=clamp(c,0,N-1+0.3);
+  els.forEach((e,i)=>{
+    const d=u-i;            // <0 not reached, 0..1 inside, >1 passed
+    // image: approach from far (d -0.3..0), dwell & dive (0..0.7), fly through (0.7..1)
+    let op, sc, y;
+    if(d<-0.3){op=0;sc=.7;y=40}
+    else if(d<0){const k=ease((d+0.3)/0.3);op=k;sc=.7+.3*k;y=40*(1-k)}
+    else if(d<0.72||i===N-1){const k=Math.min(d,0.72)/0.72;op=1;sc=1+(e.dur?0.03:0.12)*k;y=-10*k}
+    else{const k=ease(clamp((d-0.72)/0.28,0,1));op=1-k;sc=1.12+0.9*k;y=-10-30*k}
+    if(i===N-1&&d>0)op=1;
+    if(e.v){ if(d>-1.2&&d<1.5) load(e); if(op>0) seek(e,clamp(d/0.72,0,1)*(e.dur||0)) }
+    e.sc.style.opacity=op.toFixed(3);
+    e.sc.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+    e.sc.style.filter=d>0.72&&i<N-1?`blur(${(clamp((d-0.72)/0.28,0,1)*8).toFixed(1)}px)`:'none';
+    // copy: visible in the middle of the dwell
+    let co = i===0 ? clamp(1-(d-0.45)/0.2,0,1) : i===N-1 ? clamp((d-0.05)/0.2,0,1) : clamp(Math.min((d-0.05)/0.2,(0.65-d)/0.15),0,1);
+    e.c.style.opacity=co.toFixed(3);
+    e.c.style.transform=`translateY(${((1-co)*16).toFixed(1)}px)`;
+    e.c.classList.toggle('on',co>0.5);
+    e.a.classList.toggle('on',Math.round(clamp(u,0,N-1))===i);
+  });
+  hint.style.opacity=clamp(1-u*4,0,1);
+}
+if(!reduce){ render(cur); requestAnimationFrame(frame); }
+else els.forEach(e=>{e.sc.style.opacity=1;e.c.style.opacity=1});
+</script>
+</body>
+</html>

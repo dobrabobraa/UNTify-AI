@@ -1,6 +1,6 @@
 # UNTify AI
 
-[Live website](https://untify-ai.vercel.app/) · Basics of Information Systems
+[Live website](https://untify-ai.vercel.app/) · [Landing page](https://untify-ai.vercel.app/landing/) · Basics of Information Systems
 
 UNTify AI helps students prepare for Kazakhstan’s Unified National Testing (UNT) in Kazakh, Russian and English. Students can search by subject, topic or question, take timed tests, review mistakes and track progress. The initial question bank contains 180 questions across five subjects.
 
